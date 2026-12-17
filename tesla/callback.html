@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tesla login</title>
+<meta name="referrer" content="no-referrer"></head>
+<body style="font:20px -apple-system,sans-serif;padding:20px">
+<h2 id="h">Tesla login: one last step</h2>
+<p>Copy this whole box and paste it into the NUC paste link you were given.</p>
+<textarea id="u" rows="7" style="width:100%;font-size:15px" readonly></textarea>
+<p><button id="b" style="font-size:22px;padding:12px 24px">Copy</button> <span id="m"></span></p>
+<script>
+var u=document.getElementById('u');u.value=location.href;
+if(!/[?&]code=/.test(location.search)){document.getElementById('h').textContent='No login code in this address';}
+document.getElementById('b').onclick=function(){u.select();u.setSelectionRange(0,99999);
+ (navigator.clipboard?navigator.clipboard.writeText(u.value):Promise.reject()).then(function(){m.textContent='Copied'},function(){document.execCommand('copy');m.textContent='Copied'});};
+var m=document.getElementById('m');
+</script></body></html>
